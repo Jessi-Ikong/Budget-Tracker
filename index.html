@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Tracker</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-violet-50 min-h-screen p-4">
+
+  <div class="max-w-4xl mx-auto space-y-5">
+
+    <!-- Budget & Expenses Section -->
+    <div class="flex flex-col md:flex-row gap-5">
+
+      <!-- Budget Section -->
+      <div class="bg-white rounded-2xl shadow p-6 flex-1 flex flex-col items-center text-center">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Budget</h2>
+        <input id="budgetInput" type="number" placeholder="Enter Total Amount"
+          class="w-full border border-slate-300 rounded-lg px-4 py-3 mb-4 text-center focus:outline-none focus:ring-2 focus:ring-violet-400">
+        <button onclick="setBudget()"
+          class="bg-violet-600 hover:bg-violet-700 text-white font-bold px-6 py-3 rounded-lg transition">
+          Set Budget
+        </button>
+      </div>
+
+      <!-- Expenses Section -->
+      <div class="bg-white rounded-2xl shadow p-6 flex-1 flex flex-col items-center text-center">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Expenses</h2>
+        <input id="titleInput" type="text" placeholder="Enter Title Of Product"
+          class="w-full border border-slate-300 rounded-lg px-4 py-3 mb-4 text-center focus:outline-none focus:ring-2 focus:ring-violet-400">
+        <input id="costInput" type="number" placeholder="Enter Cost Of Product"
+          class="w-full border border-slate-300 rounded-lg px-4 py-3 mb-4 text-center focus:outline-none focus:ring-2 focus:ring-violet-400">
+        <button onclick="addExpense()"
+          class="bg-violet-500 hover:bg-violet-600 text-white font-bold px-6 py-3 rounded-lg ring-2 ring-violet-300 transition">
+          Check Amount
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Summary Bar -->
+    <div class="bg-violet-600 rounded-2xl shadow p-6 grid grid-cols-3 text-center text-white">
+      <div>
+        <p class="text-lg font-bold">Total Budget</p>
+        <p id="totalBudget" class="text-2xl mt-1 text-violet-100">0</p>
+      </div>
+      <div>
+        <p class="text-lg font-bold">Expenses</p>
+        <p id="totalExpenses" class="text-2xl mt-1 text-violet-100">0</p>
+      </div>
+      <div>
+        <p class="text-lg font-bold">Balance</p>
+        <p id="balance" class="text-2xl mt-1 text-violet-100">0</p>
+      </div>
+    </div>
+
+    <!-- Expense List -->
+    <div class="bg-white rounded-2xl shadow p-6 text-center">
+      <h2 class="text-2xl font-bold text-slate-800 mb-4">Expense List</h2>
+      <div id="expenseList" class="space-y-3 text-left">
+        <!-- items injected here -->
+      </div>
+    </div>
+
+  </div>
+
+<script src="index.js"></script>
+</body>
+</html>
